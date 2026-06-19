@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake Media Detector</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#0f172a;
+            color:white;
+            text-align:center;
+        }
+
+        .box{
+            background:#1e293b;
+            padding:20px;
+            margin:20px auto;
+            width:70%;
+            border-radius:10px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:#38bdf8;
+            border:none;
+            border-radius:8px;
+        }
+
+        input, textarea{
+            width:80%;
+            padding:10px;
+            margin:10px;
+        }
+
+        h1{
+            color:#38bdf8;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🛡 Fake Media Detector</h1>
+
+<div class="box">
+    <h2>📰 Text Detection</h2>
+    <form action="/predict" method="POST">
+        <textarea name="text"></textarea><br>
+        <button>Check</button>
+    </form>
+</div>
+
+<div class="box">
+    <h2>🖼 Image Detection</h2>
+    <form action="/upload_image" method="POST" enctype="multipart/form-data">
+        <input type="file" name="image">
+        <button>Upload</button>
+    </form>
+</div>
+
+<div class="box">
+    <h2>🎤 Audio Detection</h2>
+    <form action="/upload_audio" method="POST" enctype="multipart/form-data">
+        <input type="file" name="audio">
+        <button>Upload</button>
+    </form>
+</div>
+
+<div class="box">
+    <h2>🎥 Video Detection</h2>
+    <form action="/upload_video" method="POST" enctype="multipart/form-data">
+        <input type="file" name="video">
+        <button>Upload</button>
+    </form>
+</div>
+
+{% if prediction %}
+<div class="box">
+    <h2>Result: {{ prediction }}</h2>
+</div>
+{% endif %}
+
+</body>
+</html>
